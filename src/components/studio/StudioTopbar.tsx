@@ -10,6 +10,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+import { useState } from "react";
+
 interface StudioTopbarProps {
   onUndo: () => void;
   onRedo: () => void;
@@ -18,6 +20,8 @@ interface StudioTopbarProps {
   canRedo: boolean;
   saveStatus: "saving" | "saved" | "error";
   onExport: () => void;
+  reportTitle: string;
+  onReportTitleChange: (title: string) => void;
 }
 
 export default function StudioTopbar({
@@ -28,6 +32,8 @@ export default function StudioTopbar({
   canRedo,
   onExport,
   saveStatus,
+  reportTitle,
+  onReportTitleChange,
 }: StudioTopbarProps) {
   const saveStatusContent = {
     saving: {
@@ -49,6 +55,21 @@ export default function StudioTopbar({
 
   const status = saveStatusContent[saveStatus];
 
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [draftTitle, setDraftTitle] = useState(reportTitle);
+
+  const saveTitle = () => {
+    const trimmedTitle = draftTitle.trim();
+
+    if (trimmedTitle) {
+      onReportTitleChange(trimmedTitle);
+    } else {
+      setDraftTitle(reportTitle);
+    }
+
+    setIsEditingTitle(false);
+  };
+
   return (
     <header className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#0b0813] px-6">
       <div className="flex items-center gap-4">
@@ -58,8 +79,37 @@ export default function StudioTopbar({
 
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-semibold">Untitled Report</h1>
-            <ChevronDown size={14} className="text-white/40" />
+            {isEditingTitle ? (
+              <input
+                autoFocus
+                value={draftTitle}
+                onChange={(event) => setDraftTitle(event.target.value)}
+                onBlur={saveTitle}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    saveTitle();
+                  }
+
+                  if (event.key === "Escape") {
+                    setDraftTitle(reportTitle);
+                    setIsEditingTitle(false);
+                  }
+                }}
+                className="w-48 border-b border-violet-400 bg-transparent text-sm font-semibold text-white outline-none"
+              />
+            ) : (
+              <button
+                onClick={() => {
+                  setDraftTitle(reportTitle);
+                  setIsEditingTitle(true);
+                }}
+                className="flex max-w-64 items-center gap-2 text-sm font-semibold text-white transition hover:text-violet-300"
+                title="Click to rename report"
+              >
+                <span className="truncate">{reportTitle}</span>
+                <ChevronDown size={14} className="shrink-0 text-white/40" />
+              </button>
+            )}
           </div>
 
           <p

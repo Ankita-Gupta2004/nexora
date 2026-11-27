@@ -25,6 +25,7 @@ export default function Studio() {
       return parsed as {
         elements: ReportElement[];
         canvasBackground: string;
+        reportTitle?: string;
       };
     } catch {
       return null;
@@ -39,6 +40,9 @@ export default function Studio() {
 
   const [canvasBackground, setCanvasBackground] = useState(
     savedReport?.canvasBackground ?? "#171020",
+  );
+  const [reportTitle, setReportTitle] = useState(
+    savedReport?.reportTitle ?? "Untitled Report",
   );
 
   const [saveStatus, setSaveStatus] = useState<"saving" | "saved" | "error">(
@@ -478,6 +482,7 @@ export default function Studio() {
           JSON.stringify({
             elements,
             canvasBackground,
+            reportTitle,
           }),
         );
 
@@ -489,7 +494,7 @@ export default function Studio() {
     }, 500);
 
     return () => window.clearTimeout(timeout);
-  }, [elements, canvasBackground]);
+  }, [elements, canvasBackground, reportTitle]);
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#08050f] text-white">
@@ -504,6 +509,8 @@ export default function Studio() {
           saveStatus={saveStatus}
           onPreview={handlePreview}
           onExport={handleExport}
+          reportTitle={reportTitle}
+          onReportTitleChange={setReportTitle}
         />
 
         <div className="flex min-h-0 flex-1 overflow-hidden">

@@ -94,16 +94,24 @@ export default function StudioTopbar({
 
         <button
           onClick={onPreview}
-          className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:bg-white/[0.06]"
+          className="group flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/[0.04] px-4 py-2 text-xs font-medium text-violet-200/80 transition-all duration-300 hover:border-violet-400/70 hover:bg-violet-500/[0.12] hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.15)]"
         >
-          <Eye size={15} /> Preview
+          <Eye
+            size={15}
+            className="text-violet-300 transition-transform duration-300 group-hover:scale-110"
+          />
+          Preview
         </button>
 
         <button
           onClick={onExport}
-          className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold shadow-lg shadow-violet-600/20 transition hover:brightness-110"
+          className="group flex items-center gap-2 rounded-full border border-violet-400/60 bg-gradient-to-r from-violet-600/90 to-fuchsia-600/90 px-5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.18)] transition-all duration-300 hover:border-fuchsia-300 hover:shadow-[0_0_24px_rgba(168,85,247,0.35)]"
         >
-          <Download size={15} /> Export
+          <Download
+            size={15}
+            className="transition-transform duration-300 group-hover:translate-y-0.5"
+          />
+          Export
         </button>
       </div>
     </header>

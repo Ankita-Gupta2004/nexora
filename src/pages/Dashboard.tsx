@@ -16,7 +16,6 @@ import {
   MousePointer2,
   Palette,
   PieChart,
-  Redo2,
   Shapes,
   SlidersHorizontal,
   Sparkles,

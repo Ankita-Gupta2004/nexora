@@ -7,11 +7,13 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import BackgroundEffects from "./BackgroundEffects";
 import HeroVisual from "./HeroVisual";
 
 export default function HeroSection() {
+  const navigate = useNavigate();
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#08050f] text-white">
       <BackgroundEffects />
@@ -73,6 +75,7 @@ export default function HeroSection() {
               {/* Primary CTA */}
               <motion.button
                 whileTap={{ scale: 0.96 }}
+                onClick={() => navigate("/studio")}
                 className="group relative flex items-center gap-3 overflow-hidden rounded-full border border-violet-300/30 bg-gradient-to-r from-violet-600 via-purple-500 to-fuchsia-500 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.25)] transition-shadow duration-500 hover:shadow-[0_0_40px_rgba(168,85,247,0.55)]"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -87,6 +90,12 @@ export default function HeroSection() {
               {/* Secondary CTA */}
               <motion.button
                 whileTap={{ scale: 0.96 }}
+                onClick={() =>
+                  document.getElementById("product-showcase")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  })
+                }
                 className="group relative flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-white/85 backdrop-blur-xl transition-all duration-300 hover:border-violet-400/60 hover:bg-violet-500/10 hover:text-white"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-500/15 text-violet-300 transition-all duration-300 group-hover:bg-violet-500 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(139,92,246,0.6)]">

@@ -28,7 +28,10 @@ const cursorTimes = [
 
 export default function ProductShowcase() {
   return (
-    <section className="relative overflow-hidden bg-[#08050f] px-5 py-24 text-white sm:px-8 lg:px-12">
+    <section
+      id="product-showcase"
+      className="relative overflow-hidden bg-[#08050f] px-5 py-24 text-white sm:px-8 lg:px-12"
+    >
       {/* Background glow */}
       <div className="pointer-events-none absolute left-1/2 top-20 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-violet-600/[0.07] blur-[150px]" />
 

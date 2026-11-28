@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import StudioSidebar from "../components/studio/StudioSidebar";
 import StudioTopbar from "../components/studio/StudioTopbar";
 import ElementsPanel from "../components/studio/ElementsPanel";
 import ReportCanvas from "../components/studio/ReportCanvas";
@@ -498,8 +497,6 @@ export default function Studio() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#08050f] text-white">
-      <StudioSidebar />
-
       <div className="flex min-w-0 flex-1 flex-col">
         <StudioTopbar
           onUndo={undo}

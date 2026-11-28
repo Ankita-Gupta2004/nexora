@@ -9,6 +9,7 @@ import {
   Download,
   AlertCircle,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import { useState } from "react";
 
@@ -35,6 +36,8 @@ export default function StudioTopbar({
   reportTitle,
   onReportTitleChange,
 }: StudioTopbarProps) {
+  const navigate = useNavigate();
+
   const saveStatusContent = {
     saving: {
       icon: <LoaderCircle size={12} className="animate-spin" />,
@@ -73,7 +76,11 @@ export default function StudioTopbar({
   return (
     <header className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#0b0813] px-6">
       <div className="flex items-center gap-4">
-        <button className="text-white/40 transition hover:text-white">
+        <button
+          onClick={() => navigate("/")}
+          title="Back to Homepage"
+          className="text-white/40 transition hover:text-white"
+        >
           <ArrowLeft size={19} />
         </button>
 

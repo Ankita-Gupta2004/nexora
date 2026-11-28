@@ -1,7 +1,11 @@
-import Studio from "./pages/Studio";
+import Home from "./pages/Home";
 
 function App() {
-  return <Studio />;
+  return (
+    <>
+      <Home />
+    </>
+  );
 }
 
 export default App;

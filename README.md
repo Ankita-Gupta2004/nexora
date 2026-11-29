@@ -30,18 +30,27 @@ The deployed application is hosted with Firebase Hosting.
 
 ![Nexora landing page call to action](./docs/CTA-homepage.png)
 
+### Dashboard
+
+![Nexora dashboard hero](./docs/dashboard%20-%20hero.png)
+
+![Nexora dashboard toolkit](./docs/dashboard%20-%20toolkit.png)
+
+![Nexora dashboard customization features](./docs/dashboard%20-%20other%20features.png)
+
+![Nexora dashboard call to action](./docs/dashboard%20-%20CTA.png)
+
+### Report Studio
+
+![Nexora report studio](./docs/product-showcase.png)
+
 ### Features Overview
 
 ![Nexora features overview](./docs/features.png)
 
-### Demo Videos
+### Demo Assets
 
-The repository includes recorded demonstrations of the main Nexora workflows:
-
-- [Nexora dashboard overview](./docs/Dashboard.mp4)
-- [Report Studio and product overview](./docs/Product%20overview%20-%20studio.mp4)
-- [PDF export functionality](./docs/export-functionality%20.mp4)
-- [Additional application walkthrough](./docs/20261128-1214-56.6423491.mp4)
+Recorded walkthroughs and demonstrations are available in [demo.zip](./docs/demo.zip).
 
 ## Features
 

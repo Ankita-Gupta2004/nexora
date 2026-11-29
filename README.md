@@ -52,10 +52,6 @@ The deployed application is hosted with Firebase Hosting.
 
 ![Nexora Studio Demo](./docs/nexora-demo.gif)
 
-### Demo Assets
-
-Recorded walkthroughs and demonstrations are available in [demo.zip](./docs/demo.zip).
-
 ## Features
 
 ### Report Studio

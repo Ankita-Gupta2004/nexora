@@ -30,3 +30,4 @@ dist-ssr
 # Local demo videos
 /docs/*.mp4
 /docs/demo.zip
+/docs/palette.png
